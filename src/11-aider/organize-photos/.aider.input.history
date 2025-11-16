@@ -1,0 +1,36 @@
+
+# 2024-08-14 16:06:20.287284
++I have a directory with photos (JPEGs with EXIF). I need a Python script to move the files to a new location according to their creation date, with year and month as subdirectories, e.g. destination-directory/2024/08/myphoto.jpg. The source and destination directories are passed as arguments. If the destination directory is empty, create it.
+
+# 2024-08-14 16:07:04.748369
++create requirements.txt
+
+# 2024-08-14 16:16:16.953110
++add an option to copy instead of move the photos
+
+# 2024-08-14 16:17:30.425841
++please use a Linux style option (--copy) which can be passed at any position 
+
+# 2024-08-14 17:44:32.902541
++add two more options: --quiet to suppress output (but show error messages) and --help to show a help text; also add short options -c for --copy, -h for --help and -q for --quiet.
+
+# 2024-08-14 17:48:45.464403
++change the handling for files without EXIF data or with invalid EXIF data: move/copy these files into a special directory no-exif-data; also show a warning, even when --quiet is set
+
+# 2024-08-14 17:51:53.297976
++add support for HEIC files
+
+# 2024-08-14 18:02:46.689183
++script does not work for HEIC files (shows warning 'no valid EXIF data ...'); please try to fix
+
+# 2024-08-14 18:04:34.558900
++/undo
+
+# 2024-08-14 18:08:43.206842
++your last fix didn't work; I updated requ
+
+# 2024-08-14 18:28:41.822289
++apparently, the script can only access a limited set of EXIF properties for HEIC files; first try to read 36867; if this fails, use tag 306 instead
+
+# 2024-08-14 18:29:47.931892
++this works; now, remove the debugging code
